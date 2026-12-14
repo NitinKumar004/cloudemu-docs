@@ -250,13 +250,51 @@ function Colophon() {
 
 function Foot() {
   const { aws, azure, gcp, oci, kubernetes } = PRODUCT.ports;
+  const ports = [
+    ['AWS', aws],
+    ['Azure', azure],
+    ['GCP', gcp],
+    ['OCI', oci],
+    ['Kubernetes', kubernetes],
+  ] as const;
+  const link = 'transition-colors hover:text-ink';
+
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-[clamp(26px,6vw,90px)] py-8 font-mono text-[11px] tracking-[0.04em] text-ink-3">
-        <span>cloudemu — the cloud, in memory</span>
-        <span className="hidden md:inline">AWS :{aws} · AZURE :{azure} · GCP :{gcp} · OCI :{oci} · K8S :{kubernetes}</span>
-        <a className="hover:text-ink" href={`mailto:${PRODUCT.email}`}>{PRODUCT.email}</a>
-        <span>{PRODUCT.license} · {SITE_URL.replace(/^https?:\/\//, '')}</span>
+    <footer className="border-t border-line font-mono text-[11px] tracking-[0.04em] text-ink-3">
+      <div className="mx-auto max-w-[1180px] px-[clamp(26px,6vw,90px)]">
+        {/* Row 1: who we are, and where to go next */}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6">
+          <p>
+            <span className="font-medium text-ink">cloudemu</span>
+            <span className="mx-2 text-line-strong">/</span>
+            the cloud, in memory
+          </p>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a className={link} href="/docs">Docs</a>
+            <a className={link} href={PRODUCT.repo} target="_blank" rel="noreferrer">GitHub</a>
+            <a className={link} href={`mailto:${PRODUCT.email}`}>{PRODUCT.email}</a>
+          </nav>
+        </div>
+
+        {/* Row 2: the default local endpoints, labeled, then the license */}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="uppercase tracking-[0.14em] text-ink-3/80">Default ports</span>
+            <ul className="flex flex-wrap items-center gap-2">
+              {ports.map(([name, port]) => (
+                <li
+                  key={name}
+                  className="rounded-[4px] border border-line bg-surface px-2 py-0.5"
+                >
+                  {name} <span className="text-ink">{port}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span>
+            {PRODUCT.license} licensed · {SITE_URL.replace(/^https?:\/\//, '')}
+          </span>
+        </div>
       </div>
     </footer>
   );
